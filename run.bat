@@ -1,5 +1,4 @@
 @echo off
-setlocal
 cd /d "%~dp0"
 
 echo ==========================================
@@ -7,27 +6,31 @@ echo   Pink Fashion - Equipe 12
 echo ==========================================
 echo.
 
-REM Usa a venv se ela ja existir; senao procura o Python instalado.
-set "PYEXE="
-if exist ".venv\Scripts\python.exe" set "PYEXE=.venv\Scripts\python.exe"
-if not defined PYEXE (
-    where py >nul 2>nul && set "PYEXE=py -3"
-)
-if not defined PYEXE (
-    where python >nul 2>nul && set "PYEXE=python"
+REM Prefere a .venv do projeto; senao usa o Python do sistema.
+if exist ".venv\Scripts\python.exe" (
+    ".venv\Scripts\python.exe" run.py %*
+    goto :fim
 )
 
-if not defined PYEXE (
-    echo [ERRO] Python nao encontrado.
-    echo Instale o Python 3.10+ em https://www.python.org/downloads/
-    echo Marque a opcao "Add Python to PATH" na instalacao.
-    echo.
-    pause
-    exit /b 1
+where py >nul 2>nul
+if %errorlevel%==0 (
+    py -3 run.py %*
+    goto :fim
 )
 
-REM O run.py cuida de criar a .venv, instalar dependencias e abrir o app.
-%PYEXE% run.py %*
+where python >nul 2>nul
+if %errorlevel%==0 (
+    python run.py %*
+    goto :fim
+)
+
+echo [ERRO] Python nao encontrado.
+echo Instale o Python 3.11+ em https://www.python.org/downloads/
+echo Marque a opcao "Add Python to PATH" na instalacao.
+pause
+exit /b 1
+
+:fim
 if errorlevel 1 (
     echo.
     echo Ocorreu um erro ao iniciar o Pink Fashion.

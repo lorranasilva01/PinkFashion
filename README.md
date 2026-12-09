@@ -1,15 +1,30 @@
 # 🌸 Pink Fashion — Equipe 12
 
-**Sistema de Loja de Roupas e Calçados (Vendas, Grade e Trocas)**
-Trabalho escolar desenvolvido em **Python + Streamlit**, com persistência em arquivos
-`.csv` e regras de negócio testadas automaticamente.
+Sistema de loja de roupas e calçados (vendas, grade e trocas) feito em **Python + Streamlit**, com dados salvos em arquivos `.csv`.
 
-> **Roda em Windows, macOS e Linux.** Na primeira execução o próprio projeto cria o
-> ambiente virtual e instala tudo o que precisa. Depois é só abrir.
+## Como rodar (recomendado)
 
----
+**Requisito:** Python 3.11+ instalado (no Windows, marque “Add Python to PATH”).
 
-## ✅ O que o sistema faz
+- **Windows (mais fácil):** dê duplo clique em `run.bat` **ou** execute:
+  ```bat
+  python run.py
+  ```
+- **macOS/Linux:** `python3 run.py`
+
+O `run.py` abre o app direto. Se as dependências (`streamlit`, `pandas`, `plotly`) já estiverem instaladas no seu Python, ele roda sem baixar nada. Se faltarem, ele cria uma `.venv` local e instala automaticamente a partir de `requirements.txt`.
+
+Endereço padrão: http://localhost:8501 (para parar: `Ctrl+C`).
+
+Opções úteis:
+```bash
+python run.py --no-browser       # não abre o navegador
+python run.py --server.port 8502 # muda a porta
+python run.py --reinstall        # reinstala dependências na .venv
+python run.py --test             # roda os testes (pytest)
+```
+
+## O que o sistema faz
 
 | Módulo | Recursos |
 |---|---|
@@ -20,137 +35,24 @@ Trabalho escolar desenvolvido em **Python + Streamlit**, com persistência em ar
 | 📊 **Relatórios** | Estoque filtrado + gráfico, lista de **esgotados**, histórico de vendas com detalhes e histórico de trocas, com download em CSV |
 
 ### Regra de desconto
+- 1 a 2 peças: sem desconto
+- 3 a 4 peças: **5%**
+- 5 peças ou mais: **15%**
 
-| Peças na venda | Desconto |
-|---|---|
-| 1 a 2 | sem desconto |
-| **3 a 4** | **5%** |
-| **5 ou mais** | **15%** |
+O desconto é aplicado sobre o subtotal bruto, somando todas as peças da comanda.
 
-O percentual é aplicado sobre o **subtotal bruto** da venda, somando **todas** as peças
-da comanda. A regra completa fica sempre disponível no botão **⚡ Regras de desconto**,
-em qualquer módulo do sistema.
+### Dados (persistência)
+- `estoque.csv` — grade (artigo + cor + tamanho)
+- `vendas.csv` — vendas (itens em JSON)
+- `trocas.csv` — trocas/devoluções
 
-### Navegação
+Os arquivos são criados automaticamente com dados de exemplo no primeiro uso. Alterações são salvas na hora; a barra lateral também tem “Salvar agora”, “Recarregar dos CSVs” e “Restaurar dados de exemplo”.
 
-O menu lateral mostra cada módulo com **ícone, nome e uma descrição curta**; o módulo
-aberto fica destacado em pink. Na tela inicial há atalhos diretos para o terminal de
-vendas e para o cadastro na grade.
-
-### Persistência
-
-- `estoque.csv` — uma linha por **artigo + cor + tamanho** (a grade)
-- `vendas.csv` — uma venda por linha, com itens em JSON, desconto e total
-- `trocas.csv` — cada devolução/troca com itens devolvidos, novos e diferença de valor
-
-Os arquivos são criados automaticamente com dados de exemplo no primeiro uso.
-Toda alteração é salva na hora; a barra lateral ainda oferece:
-
-- **💾 Salvar agora** — grava o estado atual nos CSVs
-- **🔄 Recarregar dos CSVs** — lê novamente os arquivos
-- **♻️ Restaurar dados de exemplo** — reinicia a demonstração
-
----
-
-## 🚀 Como rodar em qualquer computador
-
-### Requisito único
-
-Ter o **Python 3.11 ou superior** instalado ([python.org/downloads](https://www.python.org/downloads/)).
-Recomendamos o **Python 3.12**, que é a versão usada e testada pela equipe.
-
-> No Windows, marque **“Add Python to PATH”** durante a instalação.
-
-### O jeito mais fácil
-
-| Sistema | Como abrir |
-|---|---|
-| **Windows** | Dê **duplo clique em `run.bat`** |
-| **macOS** | Dê **duplo clique em `run.command`** (ou `./run.sh` no Terminal) |
-| **Linux** | No Terminal: `./run.sh` |
-| **Qualquer sistema** | `python run.py` (ou `python3 run.py`) |
-
-> No **macOS/Linux**, se o projeto veio de um `.zip`, libere os atalhos uma vez:
-> `chmod +x run.sh run.command`.
-
-O launcher faz tudo sozinho:
-
-1. cria a pasta `.venv` (ambiente isolado do projeto);
-2. instala as dependências de `requirements.txt` — só quando necessário;
-3. inicia o Streamlit e abre o navegador.
-
-Na primeira execução pode levar alguns minutos por causa da instalação. Depois o
-app abre em poucos segundos. A aplicação fica em **http://localhost:8501**
-(se a porta estiver ocupada, o launcher escolhe a próxima livre e mostra o endereço).
-Para parar: **Ctrl+C** ou feche a janela.
-
-### Opções úteis do launcher
-
+## Testes
 ```bash
-python run.py --test            # instala dependências de teste e roda o pytest
-python run.py --reinstall       # força reinstalar as dependências
-python run.py --no-browser      # não abre o navegador automaticamente
-python run.py --server.port 8502  # usa outra porta
+python run.py --test
 ```
-
-### Windows — PowerShell
-
-Se preferir PowerShell:
-
-```powershell
-.\run.ps1
-```
-
-> Se aparecer *“a execução de scripts foi desabilitada neste sistema”*, use o
-> `run.bat` (duplo clique) ou rode apenas nesta chamada:
->
-> ```powershell
-> powershell -ExecutionPolicy Bypass -File .\run.ps1
-> ```
-
-### macOS / Linux
-
-```bash
-chmod +x run.sh run.command   # só na primeira vez (se necessário)
-./run.sh
-```
-
-Se preferir chamar o Python direto:
-
-```bash
-python3 run.py
-```
-
-### Modo manual (sem o launcher)
-
-```bash
-# 1) criar o ambiente
-python -m venv .venv
-
-# 2) instalar as dependências
-# Windows:
-.venv\Scripts\python -m pip install -r requirements.txt
-# macOS/Linux:
-.venv/bin/python -m pip install -r requirements.txt
-
-# 3) iniciar o app
-# Windows:
-.venv\Scripts\python -m streamlit run app.py
-# macOS/Linux:
-.venv/bin/python -m streamlit run app.py
-```
-
-### Problemas comuns
-
-| Sintoma | Solução |
-|---|---|
-| “Python não encontrado” | Instale o Python 3.11+ e marque **Add Python to PATH** |
-| Scripts bloqueados no PowerShell | Use `run.bat` ou `powershell -ExecutionPolicy Bypass -File .\run.ps1` |
-| Erro ao criar `.venv` no Linux | `sudo apt install python3-venv` e tente de novo |
-| Dependências quebradas | `python run.py --reinstall` |
-| Mudei a pasta do projeto e parou de funcionar | Apague a pasta `.venv` e rode o launcher novamente |
-| Porta 8501 ocupada | O launcher troca sozinho; ou use `python run.py --server.port 8502` |
-| Navegador não abriu | Acesse o endereço mostrado no terminal (ex.: `http://localhost:8501`) |
+(ou `python -m pytest -q` se o pytest já estiver instalado)
 
 ---
 

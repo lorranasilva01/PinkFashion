@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Inicializador universal do Pink Fashion — funciona em Windows, macOS e Linux.
+"""Inicializador do Pink Fashion.
 
 Uso:
-    python run.py                 # cria a .venv, instala as dependências e abre o app
-    python run.py --test          # instala as dependências de teste e roda o pytest
-    python run.py --reinstall     # força a reinstalação das dependências
+    python run.py                 # abre o app
+    python run.py --test          # roda os testes (pytest)
+    python run.py --reinstall     # reinstala dependências na .venv
     python run.py --no-browser    # não abre o navegador automaticamente
-    python run.py --server.port 8502   # (ou qualquer outra opção do Streamlit)
+    python run.py --server.port 8502
 
-Na primeira execução o script cria a pasta `.venv`, instala o que está em
-`requirements.txt` e inicia o Streamlit. Nas execuções seguintes ele reaproveita
-o ambiente, então abre em poucos segundos.
+O script usa o Python atual se as dependências já estiverem instaladas.
+Caso faltem, cria uma .venv local e instala o que está em requirements.txt.
 """
 
 from __future__ import annotations
@@ -115,6 +114,15 @@ def _criar_venv() -> None:
         raise SystemExit(1) from erro
 
 
+def _modulos_ok(python: Path, modulos: list[str]) -> bool:
+    teste = subprocess.run(
+        [str(python), "-c", f"import {', '.join(modulos)}"],
+        cwd=RAIZ,
+        capture_output=True,
+    )
+    return teste.returncode == 0
+
+
 def _garantir_dependencias(
     python: Path,
     arquivo: Path,
@@ -127,27 +135,32 @@ def _garantir_dependencias(
         raise SystemExit(1)
 
     hash_atual = _hash_arquivo(arquivo)
-    hash_instalado = ""
-    if marcador.exists():
-        hash_instalado = marcador.read_text(encoding="utf-8").strip()
+    hash_instalado = marcador.read_text(encoding="utf-8").strip() if marcador.exists() else ""
 
-    if not forcar and hash_atual == hash_instalado:
-        teste = subprocess.run(
-            [str(python), "-c", f"import {', '.join(modulos)}"],
-            cwd=RAIZ,
-            capture_output=True,
-        )
-        if teste.returncode == 0:
-            return
+    if not forcar and hash_atual == hash_instalado and _modulos_ok(python, modulos):
+        return
+    if not forcar and _modulos_ok(python, modulos):
+        marcador.write_text(hash_atual, encoding="utf-8")
+        return
 
-    print("[2/3] Instalando dependências (pode levar alguns minutos)...", flush=True)
-    _executar(
-        [str(python), "-m", "pip", "install", "--upgrade", "pip", "--disable-pip-version-check"]
-    )
-    _executar(
-        [str(python), "-m", "pip", "install", "--disable-pip-version-check", "-r", str(arquivo)]
-    )
+    print("Instalando dependências (pode levar alguns minutos na primeira vez)...", flush=True)
+    _executar([str(python), "-m", "pip", "install", "--disable-pip-version-check", "-r", str(arquivo)])
     marcador.write_text(hash_atual, encoding="utf-8")
+
+
+def _resolver_python(modulos: list[str], forcar: bool) -> Path:
+    """Prefere o Python atual se já tiver as dependências; senão usa/cria .venv."""
+    atual = Path(sys.executable)
+    if not forcar and _modulos_ok(atual, modulos):
+        return atual
+
+    if _venv_existe():
+        python_venv = _python_da_venv()
+        if forcar or _modulos_ok(python_venv, modulos):
+            return python_venv
+
+    _criar_venv()
+    return _python_da_venv()
 
 
 # ---------------------------------------------------------------------------
@@ -167,41 +180,25 @@ def main() -> int:
     modo_teste = "--test" in argumentos
     forcar = "--reinstall" in argumentos
     sem_navegador = "--no-browser" in argumentos
-    argumentos = [
-        argumento
-        for argumento in argumentos
-        if argumento not in {"--test", "--reinstall", "--no-browser"}
-    ]
+    argumentos = [a for a in argumentos if a not in {"--test", "--reinstall", "--no-browser"}]
 
-    _criar_venv()
-    python = _python_da_venv()
+    modulos_app = ["streamlit", "pandas", "plotly"]
+    python = _resolver_python(modulos_app, forcar)
 
     if modo_teste:
-        _garantir_dependencias(
-            python,
-            REQ_APP,
-            VENV / ".deps-app-ok",
-            ["streamlit", "pandas", "plotly"],
-            forcar,
-        )
-        _garantir_dependencias(
-            python,
-            REQ_DEV,
-            VENV / ".deps-dev-ok",
-            ["pytest"],
-            forcar,
-        )
+        _garantir_dependencias(python, REQ_APP, VENV / ".deps-app-ok", modulos_app, forcar)
+        _garantir_dependencias(python, REQ_DEV, VENV / ".deps-dev-ok", ["pytest"], forcar)
         print("\nExecutando os testes...\n", flush=True)
         _executar([str(python), "-m", "pytest", "-q", *argumentos])
         return 0
 
-    _garantir_dependencias(
-        python,
-        REQ_APP,
-        VENV / ".deps-app-ok",
-        ["streamlit", "pandas", "plotly"],
-        forcar,
-    )
+    # Só instala se o Python escolhido ainda não tiver os módulos.
+    if not _modulos_ok(python, modulos_app) or forcar:
+        # Se estamos no Python do sistema sem deps, cria/usa .venv para não sujar o sistema.
+        if python == Path(sys.executable) and not _venv_existe():
+            _criar_venv()
+            python = _python_da_venv()
+        _garantir_dependencias(python, REQ_APP, VENV / ".deps-app-ok", modulos_app, forcar)
 
     porta = _porta_dos_argumentos(argumentos)
     if porta is None:
@@ -209,24 +206,17 @@ def main() -> int:
         argumentos.extend(["--server.port", str(porta)])
 
     url = f"http://localhost:{porta}"
-    print("[3/3] Iniciando o Pink Fashion...", flush=True)
-    print(f"      Acesse: {url}", flush=True)
-    print("      Para parar: Ctrl+C\n", flush=True)
+    print("Iniciando o Pink Fashion...", flush=True)
+    print(f"Acesse: {url}", flush=True)
+    print("Para parar: Ctrl+C\n", flush=True)
 
     abrir_navegador = not sem_navegador and not any(
-        argumento.startswith("--server.headless") for argumento in argumentos
+        a.startswith("--server.headless") for a in argumentos
     )
     if abrir_navegador:
         _abrir_navegador(url)
 
-    comando = [
-        str(python),
-        "-m",
-        "streamlit",
-        "run",
-        str(RAIZ / "app.py"),
-        *argumentos,
-    ]
+    comando = [str(python), "-m", "streamlit", "run", str(RAIZ / "app.py"), *argumentos]
     try:
         _executar(comando)
     except KeyboardInterrupt:
