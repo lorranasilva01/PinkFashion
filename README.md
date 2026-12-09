@@ -1,8 +1,11 @@
 # 🌸 Pink Fashion — Equipe 12
 
-**Sistema de Loja de Roupas e Calçados (Vendas, Grade e Trocas)**  
+**Sistema de Loja de Roupas e Calçados (Vendas, Grade e Trocas)**
 Trabalho escolar desenvolvido em **Python + Streamlit**, com persistência em arquivos
 `.csv` e regras de negócio testadas automaticamente.
+
+> **Roda em Windows, macOS e Linux.** Na primeira execução o próprio projeto cria o
+> ambiente virtual e instala tudo o que precisa. Depois é só abrir.
 
 ---
 
@@ -16,23 +19,23 @@ Trabalho escolar desenvolvido em **Python + Streamlit**, com persistência em ar
 | 🔁 **Trocas e devoluções** | Seleção de venda anterior, item/quantidade a devolver, troca por outro item da grade com validação de estoque, diferença de valor e histórico |
 | 📊 **Relatórios** | Estoque filtrado + gráfico, lista de **esgotados**, histórico de vendas com detalhes e histórico de trocas, com download em CSV |
 
-### Regra de desconto (explícita na tela)
+### Regra de desconto
 
 | Peças na venda | Desconto |
 |---|---|
 | 1 a 2 | sem desconto |
-| **3 a 4** (“acima de 2”) | **5%** |
-| **5 ou mais** (“acima de 4”) | **15%** |
+| **3 a 4** | **5%** |
+| **5 ou mais** | **15%** |
 
-O percentual é aplicado sobre o **subtotal bruto** da venda, somando **todas** as peças da comanda.
-A regra completa fica sempre disponível na **bola flutuante ⚡** no canto inferior
-direito da tela, em qualquer módulo do sistema.
+O percentual é aplicado sobre o **subtotal bruto** da venda, somando **todas** as peças
+da comanda. A regra completa fica sempre disponível no botão **⚡ Regras de desconto**,
+em qualquer módulo do sistema.
 
 ### Navegação
 
-O menu lateral mostra cada módulo com **ícone, nome e uma descrição curta** do que
-ele faz; o módulo aberto fica destacado em pink. Na tela inicial há atalhos diretos
-para o terminal de vendas e para o cadastro na grade.
+O menu lateral mostra cada módulo com **ícone, nome e uma descrição curta**; o módulo
+aberto fica destacado em pink. Na tela inicial há atalhos diretos para o terminal de
+vendas e para o cadastro na grade.
 
 ### Persistência
 
@@ -49,101 +52,233 @@ Toda alteração é salva na hora; a barra lateral ainda oferece:
 
 ---
 
-## 🚀 Como rodar
+## 🚀 Como rodar em qualquer computador
 
-**Forma mais simples (funciona mesmo com PowerShell bloqueado):**
+### Requisito único
 
-- Dê **duplo clique em `run.bat`**, ou no terminal:
+Ter o **Python 3.11 ou superior** instalado ([python.org/downloads](https://www.python.org/downloads/)).
+Recomendamos o **Python 3.12**, que é a versão usada e testada pela equipe.
 
-```powershell
-.\run.bat
+> No Windows, marque **“Add Python to PATH”** durante a instalação.
+
+### O jeito mais fácil
+
+| Sistema | Como abrir |
+|---|---|
+| **Windows** | Dê **duplo clique em `run.bat`** |
+| **macOS** | Dê **duplo clique em `run.command`** (ou `./run.sh` no Terminal) |
+| **Linux** | No Terminal: `./run.sh` |
+| **Qualquer sistema** | `python run.py` (ou `python3 run.py`) |
+
+> No **macOS/Linux**, se o projeto veio de um `.zip`, libere os atalhos uma vez:
+> `chmod +x run.sh run.command`.
+
+O launcher faz tudo sozinho:
+
+1. cria a pasta `.venv` (ambiente isolado do projeto);
+2. instala as dependências de `requirements.txt` — só quando necessário;
+3. inicia o Streamlit e abre o navegador.
+
+Na primeira execução pode levar alguns minutos por causa da instalação. Depois o
+app abre em poucos segundos. A aplicação fica em **http://localhost:8501**
+(se a porta estiver ocupada, o launcher escolhe a próxima livre e mostra o endereço).
+Para parar: **Ctrl+C** ou feche a janela.
+
+### Opções úteis do launcher
+
+```bash
+python run.py --test            # instala dependências de teste e roda o pytest
+python run.py --reinstall       # força reinstalar as dependências
+python run.py --no-browser      # não abre o navegador automaticamente
+python run.py --server.port 8502  # usa outra porta
 ```
 
-A aplicação abre em **http://localhost:8501**.
+### Windows — PowerShell
 
-**Com PowerShell liberado:**
+Se preferir PowerShell:
 
 ```powershell
 .\run.ps1
 ```
 
-> Se aparecer *“a execução de scripts foi desabilitada neste sistema”*, você tem
-> três opções:
+> Se aparecer *“a execução de scripts foi desabilitada neste sistema”*, use o
+> `run.bat` (duplo clique) ou rode apenas nesta chamada:
 >
-> 1. Usar `run.bat` (recomendado — não depende de política de script);
-> 2. Rodar o `.ps1` apenas nesta chamada, sem mudar o sistema:
->    `powershell -ExecutionPolicy Bypass -File .\run.ps1`
-> 3. Liberar scripts locais para o seu usuário (não precisa de administrador):
->    `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+> ```powershell
+> powershell -ExecutionPolicy Bypass -File .\run.ps1
+> ```
 
-Também funciona com a venv ativada:
+### macOS / Linux
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-streamlit run app.py
+```bash
+chmod +x run.sh run.command   # só na primeira vez (se necessário)
+./run.sh
 ```
 
-Ou chamando o Python da venv diretamente (sem ativar nada):
+Se preferir chamar o Python direto:
 
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run app.py
+```bash
+python3 run.py
 ```
 
-### Recriar o ambiente do zero
+### Modo manual (sem o launcher)
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```bash
+# 1) criar o ambiente
+python -m venv .venv
+
+# 2) instalar as dependências
+# Windows:
+.venv\Scripts\python -m pip install -r requirements.txt
+# macOS/Linux:
+.venv/bin/python -m pip install -r requirements.txt
+
+# 3) iniciar o app
+# Windows:
+.venv\Scripts\python -m streamlit run app.py
+# macOS/Linux:
+.venv/bin/python -m streamlit run app.py
 ```
+
+### Problemas comuns
+
+| Sintoma | Solução |
+|---|---|
+| “Python não encontrado” | Instale o Python 3.11+ e marque **Add Python to PATH** |
+| Scripts bloqueados no PowerShell | Use `run.bat` ou `powershell -ExecutionPolicy Bypass -File .\run.ps1` |
+| Erro ao criar `.venv` no Linux | `sudo apt install python3-venv` e tente de novo |
+| Dependências quebradas | `python run.py --reinstall` |
+| Mudei a pasta do projeto e parou de funcionar | Apague a pasta `.venv` e rode o launcher novamente |
+| Porta 8501 ocupada | O launcher troca sozinho; ou use `python run.py --server.port 8502` |
+| Navegador não abriu | Acesse o endereço mostrado no terminal (ex.: `http://localhost:8501`) |
 
 ---
 
 ## 🧪 Testes
 
 As regras de negócio têm testes automatizados (desconto, baixa de estoque,
-duplicidade na grade, devolução, troca e limites):
+duplicidade na grade, devolução, troca e limites).
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q
+Maneira mais fácil (instala as dependências de teste automaticamente):
+
+```bash
+python run.py --test
 ```
 
 Resultado esperado: **21 testes aprovados**.
+
+Ou manualmente:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+> O GitHub Actions também roda esses testes em **Windows, macOS e Linux**
+> a cada `push` (veja `.github/workflows/ci.yml`).
 
 ---
 
 ## 🗂️ Estrutura do projeto
 
-```
-app.py                  # entrada: configuração, tema, navegação e roteamento
+```text
+app.py                    # entrada: configuração, tema, navegação e roteamento
+run.py                    # inicializador universal (Windows/macOS/Linux)
+run.bat / run.ps1         # atalhos para Windows
+run.sh / run.command      # atalhos para macOS/Linux
+
 core/
-  schema.py             # colunas dos CSVs, categorias e tamanhos
-  utils.py              # moeda, datas, normalização, ids e ErroDeNegocio
-  sales.py              # desconto progressivo, carrinho e finalização da venda
-  inventory.py          # cadastro/soma de grade, ajustes e filtros
-  exchanges.py          # devoluções e trocas com validação de estoque
-  storage.py            # leitura/escrita dos CSVs e inicialização
-  seed.py               # catálogo e vendas de exemplo
-  ui.py                 # componentes e navegação da interface
+  schema.py               # colunas dos CSVs, categorias e tamanhos
+  utils.py                # moeda, datas, normalização, ids e ErroDeNegocio
+  sales.py                # desconto progressivo, carrinho e finalização da venda
+  inventory.py            # cadastro/soma de grade, ajustes e filtros
+  exchanges.py            # devoluções e trocas com validação de estoque
+  storage.py              # leitura/escrita dos CSVs e inicialização
+  seed.py                 # catálogo e vendas de exemplo
+  ui.py                   # componentes e navegação da interface
+
 telas/
-  inicio.py             # dashboard
-  inventario.py         # cadastro + consulta
-  vendas.py             # terminal de vendas
-  trocas.py             # trocas e devoluções
-  relatorios.py         # relatórios e filtros
-.streamlit/config.toml  # tema pink nativo do Streamlit
+  inicio.py               # dashboard
+  inventario.py           # cadastro + consulta
+  vendas.py               # terminal de vendas
+  trocas.py               # trocas e devoluções
+  relatorios.py           # relatórios e filtros
+
 tests/test_regras_negocio.py
+.streamlit/config.toml    # tema pink nativo do Streamlit
+.github/workflows/ci.yml  # testes automáticos em 3 sistemas
+requirements.txt          # dependências do app
+requirements-dev.txt      # testes + gerador do PDF
 estoque.csv / vendas.csv / trocas.csv
-requirements.txt
-run.ps1 / run.bat
-empacotar.ps1           # gera o .zip de entrega sem a .venv
+empacotar.ps1             # gera o .zip de entrega sem a .venv
 ```
+
+---
+
+## 🐙 Publicar no GitHub
+
+O `.gitignore` já impede o envio da `.venv`, caches e arquivos de segredo. Os CSVs
+ficam versionados de propósito, para a demonstração abrir com dados prontos.
+
+### Primeira publicação (repositório novo)
+
+1. Crie um repositório em [github.com/new](https://github.com/new) **sem** marcar
+   “Add a README” nem “Add .gitignore” (o projeto já tem os dois).
+2. Na pasta do projeto, rode:
+
+```bash
+git init
+git add .
+git commit -m "Pink Fashion - Equipe 12"
+git branch -M main
+git remote add origin https://github.com/SEU-USUARIO/PinkFashion.git
+git push -u origin main
+```
+
+Troque `SEU-USUARIO` pelo seu usuário do GitHub.
+
+### Atualizações depois
+
+```bash
+git add .
+git commit -m "Descreva o que mudou"
+git push
+```
+
+### Este projeto já tem repositório configurado
+
+O remoto atual é `https://github.com/lorranasilva01/PinkFashion.git`. Para conferir
+ou trocar:
+
+```bash
+git remote -v
+git remote set-url origin https://github.com/lorranasilva01/PinkFashion.git
+git push -u origin main
+```
+
+> **Nunca envie a `.venv`.** Ela é específica de cada computador.
+> Se ela aparecer no `git status`, confira se o `.gitignore` está sendo respeitado.
+
+### Colocar online (opcional — funciona em qualquer navegador)
+
+Com o projeto no GitHub, dá para publicar de graça no **Streamlit Community Cloud**:
+
+1. Acesse [share.streamlit.io](https://share.streamlit.io) e entre com o GitHub.
+2. Clique em **New app** e escolha o repositório `PinkFashion`.
+3. Branch: `main` · Main file path: `app.py`.
+4. Clique em **Deploy**.
+
+Assim qualquer pessoa abre o sistema por um link, sem instalar nada.
+
+> No Streamlit Cloud os arquivos CSV são temporários: ao reiniciar o app, os dados
+> voltam ao exemplo. Para a demonstração completa com persistência, rode localmente.
 
 ---
 
 ## 🎤 Roteiro de apresentação (sugestão)
 
-1. **Início** — indicadores, categorias e radar de estoque; abra a bola **⚡** no
-   canto inferior direito para apresentar a regra de desconto.
+1. **Início** — indicadores, categorias e radar de estoque; abra **⚡ Regras de
+   desconto** no canto para apresentar a regra.
 2. **Inventário** — cadastre um item e repita o mesmo artigo/cor/tamanho para
    mostrar que o sistema **soma** em vez de duplicar; use também o modo grade.
 3. **Vendas** — monte comandas com 2, 3 e 5 peças para mostrar 0%, 5% e 15%.
@@ -157,44 +292,26 @@ empacotar.ps1           # gera o .zip de entrega sem a .venv
 
 ---
 
-## 📦 Entrega em .zip
-
-Execute:
+## 📦 Entrega em `.zip`
 
 ```powershell
 .\empacotar.ps1
 ```
 
-O arquivo `Equipe12_Loja_PinkFashion.zip` será gerado **sem** a pasta `.venv`,
-sem `__pycache__` e sem arquivos de teste temporários. Conteúdo do zip:
- `app.py`, `core/`, `telas/`, `.streamlit/config.toml`, `tests/`,
-os três `.csv`, `requirements.txt`, `README.md`, `APRESENTACAO.md`,
-`APRESENTACAO.pdf`, `run.ps1`, `run.bat` e `empacotar.ps1`.
-
-> Quem for abrir em outro computador precisa apenas de Python 3.12 instalado:
-> `py -3.12 -m venv .venv` + `pip install -r requirements.txt` + `streamlit run app.py`.
-
-## 🐙 Entrega via GitHub
-
-```powershell
-git init
-git add .
-git commit -m "Equipe 12 - Sistema de loja de roupas e calcados"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/pink-fashion-equipe12.git
-git push -u origin main
-```
-
-O `.gitignore` já exclui `.venv/`, caches e arquivos locais de segredo. Os CSVs
-ficam versionados de propósito, para a demonstração abrir com dados prontos.
+Gera `Equipe12_Loja_PinkFashion.zip` **sem** a pasta `.venv` e sem `__pycache__`.
+O zip já inclui os launchers `run.py`, `run.bat`, `run.ps1`, `run.sh` e
+`run.command`, então quem receber só precisa ter o Python instalado e abrir o
+arquivo correspondente ao seu sistema.
 
 ---
 
 ## 🧠 Observações técnicas
 
-- Python **3.12.10** + Streamlit **1.68.0** (versões fixadas em `requirements.txt`).
-- Interface com fontes Playfair Display + Inter, paleta pink e componentes próprios
-  usando componentes nativos do Streamlit (`st.metric`, `st.container`, `st.popover`, `st.dataframe`) e tema pink em `.streamlit/config.toml`.
+- Desenvolvido e testado com **Python 3.12.10** + **Streamlit** (versões mínimas em
+  `requirements.txt`, compatíveis com Python 3.11+).
+- Interface com fontes Playfair Display + Inter, paleta pink e componentes nativos
+  do Streamlit (`st.metric`, `st.container`, `st.popover`, `st.dataframe`) e tema
+  pink em `.streamlit/config.toml`.
 - Validações impedem: nome/cor vazios, preço ou quantidade ≤ 0, venda acima do
   estoque, devolução acima do vendido e troca sem disponibilidade do item novo.
 - Valores monetários usam arredondamento `ROUND_HALF_UP` (centavos previsíveis).

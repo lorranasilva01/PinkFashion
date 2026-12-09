@@ -1,0 +1,8 @@
+# Dependências extras para testes e para gerar a apresentação em PDF.
+# Instale com: python run.py --test   (ou pip install -r requirements-dev.txt)
+
+-r requirements.txt
+
+pytest>=8,<10
+pypdf>=4,<9
+reportlab>=4,<6

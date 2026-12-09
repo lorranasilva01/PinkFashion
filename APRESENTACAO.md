@@ -32,7 +32,7 @@ baixa estoque, toda devolução devolve e toda troca movimenta os dois lados.
 
 | Item | Escolha |
 |---|---|
-| Linguagem | Python 3.12.10 |
+| Linguagem | Python 3.12.10 (compatível com 3.11+) |
 | Interface | Streamlit 1.68 |
 | Dados | pandas 2.2.3 |
 | Gráficos | Plotly |
@@ -405,22 +405,30 @@ portável.
 
 ## 13. Como rodar e entregar
 
-```powershell
-.\run.bat
+O projeto tem um inicializador universal (`run.py`) que cria a `.venv`, instala as
+dependências e abre o app em qualquer sistema:
+
+```bash
+python run.py          # Windows, macOS e Linux
 ```
 
-ou:
+Atalhos por sistema:
 
 ```powershell
-.\.venv\Scripts\python.exe -m streamlit run app.py
+.\run.bat              # Windows (duplo clique)
+.\run.ps1              # Windows (PowerShell)
 ```
 
-Abre em **http://localhost:8501**.
+```bash
+./run.sh               # macOS / Linux
+```
 
-Testes:
+Abre em **http://localhost:8501** (o launcher escolhe outra porta se estiver ocupada).
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q
+Testes (instala as dependências de teste automaticamente):
+
+```bash
+python run.py --test
 ```
 
 Entrega em zip:
@@ -429,8 +437,8 @@ Entrega em zip:
 .\empacotar.ps1
 ```
 
-Gera `Equipe12_Loja_PinkFashion.zip` com 29 arquivos, **sem** `.venv` e sem
-caches.
+Gera `Equipe12_Loja_PinkFashion.zip` **sem** `.venv` e sem caches, já com os
+launchers para Windows, macOS e Linux.
 
 Para GitHub:
 

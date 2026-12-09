@@ -6,3 +6,11 @@ __pycache__/
 .env
 data/raw/
 *.log
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

@@ -11,12 +11,19 @@ New-Item -ItemType Directory -Path $staging | Out-Null
 $arquivos = @(
     "app.py",
     "requirements.txt",
+    "requirements-dev.txt",
     "README.md",
     "APRESENTACAO.md",
     "APRESENTACAO.pdf",
+    "run.py",
+    "run.sh",
+    "run.command",
     "run.ps1",
     "run.bat",
     "empacotar.ps1",
+    ".gitignore",
+    ".gitattributes",
+    ".env.example",
     "estoque.csv",
     "vendas.csv",
     "trocas.csv"
@@ -46,7 +53,9 @@ foreach ($pasta in $pastas) {
         }
 }
 
-Compress-Archive -Path (Join-Path $staging "*") -DestinationPath $destino -Force
+# -Force garante que pastas/arquivos ocultos (como .streamlit) entrem no zip.
+$itens = Get-ChildItem -Path $staging -Force | Select-Object -ExpandProperty FullName
+Compress-Archive -Path $itens -DestinationPath $destino -Force
 Remove-Item -Path $staging -Recurse -Force
 
 Write-Host "Arquivo gerado: $destino" -ForegroundColor Green
