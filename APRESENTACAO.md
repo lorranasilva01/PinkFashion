@@ -221,11 +221,14 @@ persistência em CSV e testes com pytest.
 - **Rótulo:** 07 · CÓDIGO
 - **Título:** A regra em uma função
 - **Conteúdo:** destaque para `core/sales.py`:
+  - `LIMIAR_DESCONTO_5 = 3` e `LIMIAR_DESCONTO_15 = 5` definem as faixas.
   - `percentual_desconto(total_pecas)` escolhe 0%, 5% ou 15%.
-  - `calcular_resumo(itens)` soma peças, calcula subtotal, desconto e total.
+  - `calcular_resumo(itens)` soma peças, subtotal, desconto e total.
   - `arredondar()` usa `ROUND_HALF_UP` para centavos previsíveis.
-- **Visual:** dois blocos de código lado a lado (seção 6), com as linhas
-  principais destacadas em rosa.
+  - `finalizar_venda()` grava o resumo em `vendas.csv`.
+- **Visual:** três cartões de código: **6.1** (faixas), **6.4** (cálculo do
+  resumo) e um recorte de **6.6** (gravação da venda). Se não couber, use 6.1 +
+  6.4 no slide e deixe 6.6 nas notas.
 - **Falas:** “A regra fica em um único lugar. A interface só exibe o resultado,
   o que reduz duplicação e facilita os testes.”
 
@@ -366,12 +369,21 @@ Total a pagar       = R$ 297,50
 
 ---
 
-## 6. Trechos de código para o slide 8
+## 6. Código do desconto — do carrinho ao CSV
 
-Use exatamente estes trechos, com fonte monoespaçada e destaque em rosa nas
-linhas principais.
+Esta seção reúne o caminho completo do desconto, com o código real do projeto.
+No **slide 8**, use os trechos **6.1**, **6.4** e, se couber, um recorte de
+**6.6**. Os demais servem como apoio para perguntas da banca e para as notas do
+apresentador.
 
-### `core/sales.py` — faixas de desconto
+**Fluxo resumido:**
+
+1. O carrinho guarda apenas `id_item` + `quantidade`.
+2. `montar_itens_carrinho` busca no estoque o preço e os dados atuais.
+3. `calcular_resumo` soma as peças, aplica o percentual e fecha o total.
+4. `finalizar_venda` valida, dá baixa no estoque e grava em `vendas.csv`.
+
+### 6.1 `core/sales.py` — faixas de desconto
 
 ```python
 LIMIAR_DESCONTO_5 = 3   # 3 peças já entram nos 5%
@@ -379,6 +391,15 @@ LIMIAR_DESCONTO_15 = 5  # 5 peças já entram nos 15%
 
 
 def percentual_desconto(total_pecas: int) -> float:
+    """Calcula o percentual de desconto pela quantidade TOTAL de peças.
+
+    >>> percentual_desconto(2)
+    0.0
+    >>> percentual_desconto(3)
+    0.05
+    >>> percentual_desconto(5)
+    0.15
+    """
     if total_pecas >= LIMIAR_DESCONTO_15:
         return 0.15
     if total_pecas >= LIMIAR_DESCONTO_5:
@@ -386,10 +407,59 @@ def percentual_desconto(total_pecas: int) -> float:
     return 0.0
 ```
 
-### `core/sales.py` — cálculo do resumo
+A função recebe a soma das quantidades de **todos** os itens da comanda, não a
+quantidade de produtos diferentes. Por isso, 3 peças de artigos diferentes já
+entram nos 5%.
+
+### 6.2 `core/sales.py` — texto único da regra na interface
+
+```python
+def descricao_regra_desconto() -> str:
+    """Texto único usado na interface para deixar a regra explícita."""
+    return (
+        "1 a 2 peças: sem desconto · 3 a 4 peças: 5% · "
+        "5 peças ou mais: 15% (progressivo, sobre o subtotal bruto)"
+    )
+```
+
+Esse texto é exibido no botão **⚡ Regras de desconto** e no expander
+“Como o desconto é calculado”, evitando que a regra fique diferente em cada
+tela.
+
+### 6.3 `core/sales.py` — do carrinho para os itens da venda
+
+```python
+def montar_itens_carrinho(carrinho: list[dict], estoque: pd.DataFrame) -> list[dict]:
+    """Junta o carrinho (id + quantidade) com os dados atuais do estoque."""
+    itens: list[dict] = []
+    for linha in carrinho:
+        achado = estoque.loc[estoque["id"] == linha["id_item"]]
+        if achado.empty:
+            continue
+        item = achado.iloc[0]
+        itens.append(
+            {
+                "id_item": str(item["id"]),
+                "artigo": str(item["artigo"]),
+                "categoria": str(item["categoria"]),
+                "tamanho": str(item["tamanho"]),
+                "cor": str(item["cor"]),
+                "valor_unitario": float(item["valor_unitario"]),
+                "quantidade": int(linha["quantidade"]),
+            }
+        )
+    return itens
+```
+
+O carrinho é leve: guarda somente o ID e a quantidade. O preço, o artigo e a
+variação vêm do estoque **no momento da venda**, então uma alteração de preço
+não usa um valor antigo que ficou no carrinho.
+
+### 6.4 `core/sales.py` — cálculo do resumo
 
 ```python
 def calcular_resumo(itens: list[dict]) -> dict:
+    """Calcula peças, subtotal, desconto e total final da venda."""
     total_pecas = sum(int(item["quantidade"]) for item in itens)
     subtotal = arredondar(
         sum(float(item["valor_unitario"]) * int(item["quantidade"]) for item in itens)
@@ -406,9 +476,146 @@ def calcular_resumo(itens: list[dict]) -> dict:
     }
 ```
 
-### `tests/test_regras_negocio.py` — teste do exemplo
+Passo a passo do cálculo:
+
+1. `total_pecas` soma as quantidades de todas as linhas.
+2. `subtotal` multiplica preço × quantidade de cada item e soma tudo.
+3. `percentual_desconto(total_pecas)` devolve 0, 0.05 ou 0.15.
+4. `desconto` é o percentual aplicado sobre o subtotal bruto.
+5. `total_final` é o subtotal menos o desconto, sempre arredondado.
+
+### 6.5 `core/utils.py` — arredondamento monetário
 
 ```python
+def arredondar(valor: float) -> float:
+    """Arredonda valores monetários com ROUND_HALF_UP (evita surpresa de centavos)."""
+    return float(Decimal(str(valor)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+```
+
+O `ROUND_HALF_UP` garante que R$ 0,005 vire R$ 0,01, como o caixa espera, em vez
+de usar o arredondamento bancário padrão do Python.
+
+### 6.6 `core/sales.py` — finalização, baixa e gravação
+
+```python
+def finalizar_venda(
+    estoque: pd.DataFrame,
+    vendas: pd.DataFrame,
+    carrinho: list[dict],
+    data_hora: str,
+) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """Fecha a venda: valida, dá baixa no estoque e registra o histórico.
+
+    Retorna (novo_estoque, novas_vendas, venda_registrada).
+    Levanta ErroDeNegocio se algo estiver inválido (nada é alterado).
+    """
+    itens = montar_itens_carrinho(carrinho, estoque)
+    problemas = validar_carrinho(itens, estoque)
+    if problemas:
+        raise ErroDeNegocio(" ".join(problemas))
+
+    novo_estoque = estoque.copy()
+
+    # Baixa de estoque linha a linha, sempre pelo id do item da grade.
+    for item in itens:
+        indices = novo_estoque.index[novo_estoque["id"] == item["id_item"]]
+        if len(indices) == 0:
+            raise ErroDeNegocio(
+                f"Item '{item['artigo']}' ({item['tamanho']}) não encontrado no estoque."
+            )
+        indice = indices[0]
+        nova_quantidade = int(novo_estoque.at[indice, "quantidade"]) - int(
+            item["quantidade"]
+        )
+        if nova_quantidade < 0:
+            raise ErroDeNegocio(
+                f"Estoque insuficiente para {item['artigo']} ({item['tamanho']})."
+            )
+        novo_estoque.at[indice, "quantidade"] = nova_quantidade
+        novo_estoque.at[indice, "atualizado_em"] = data_hora
+
+    resumo = calcular_resumo(itens)
+    venda = {
+        "id_venda": proximo_id(vendas, "id_venda", "V"),
+        "data_hora": data_hora,
+        "itens": json.dumps(itens, ensure_ascii=False),
+        **resumo,
+    }
+    linha_venda = pd.DataFrame([venda], columns=COLUNAS_VENDAS)
+    if vendas.empty:
+        novas_vendas = linha_venda
+    else:
+        novas_vendas = pd.concat([vendas, linha_venda], ignore_index=True)
+    return novo_estoque, novas_vendas, venda
+```
+
+A ordem importa: primeiro valida, depois baixa o estoque, só então calcula o
+resumo e monta a linha da venda. Se a validação falhar, a função lança
+`ErroDeNegocio` **antes** de alterar qualquer coisa. O `**resumo` espalha
+`total_pecas`, `subtotal_bruto`, `percentual_desconto`, `valor_desconto` e
+`total_final` na linha gravada.
+
+### 6.7 `core/schema.py` — colunas gravadas em `vendas.csv`
+
+```python
+COLUNAS_VENDAS = [
+    "id_venda",
+    "data_hora",
+    "itens",
+    "total_pecas",
+    "subtotal_bruto",
+    "percentual_desconto",
+    "valor_desconto",
+    "total_final",
+]
+```
+
+O histórico guarda o resumo financeiro **e** os itens em JSON, o que permite
+reabrir a venda depois para devolução ou troca.
+
+### 6.8 `telas/vendas.py` — como a interface mostra o desconto
+
+```python
+def _resumo_venda(estoque: pd.DataFrame, carrinho: list[dict]) -> None:
+    ui.secao("🧮 Resumo da comanda")
+    itens = montar_itens_carrinho(carrinho, estoque)
+    resumo = calcular_resumo(itens)
+
+    percentual_txt = f"{resumo['percentual_desconto'] * 100:.0f}%"
+    with st.container(border=True):
+        c1, c2 = st.columns(2)
+        c1.metric("Peças na venda", int(resumo["total_pecas"]))
+        c2.metric("Subtotal bruto", brl(resumo["subtotal_bruto"]))
+        c3, c4 = st.columns(2)
+        c3.metric(f"Desconto ({percentual_txt})", f"- {brl(resumo['valor_desconto'])}")
+        c4.metric("Total a pagar", brl(resumo["total_final"]))
+
+    # Mensagem que orienta o vendedor sobre o próximo nível de desconto
+    total_pecas = resumo["total_pecas"]
+    if total_pecas == 0:
+        st.caption("Adicione peças para ver o desconto progressivo.")
+    elif total_pecas < 3:
+        st.caption(f"Faltam {3 - total_pecas} peça(s) para ganhar 5% de desconto.")
+    elif total_pecas < 5:
+        st.caption(f"Faltam {5 - total_pecas} peça(s) para ganhar 15% de desconto.")
+    else:
+        st.caption("🎉 Desconto máximo de 15% aplicado a esta venda.")
+```
+
+A interface não recalcula a regra: ela chama `calcular_resumo` e apenas exibe os
+campos retornados. A mensagem “faltam X peças” usa os mesmos limites 3 e 5.
+
+### 6.9 `tests/test_regras_negocio.py` — testes do desconto
+
+```python
+@pytest.mark.parametrize(
+    ("pecas", "esperado"),
+    [(0, 0.0), (1, 0.0), (2, 0.0), (3, 0.05), (4, 0.05), (5, 0.15), (8, 0.15)],
+)
+def test_percentual_desconto_por_faixa(pecas: int, esperado: float) -> None:
+    assert percentual_desconto(pecas) == esperado
+
+
 def test_calcular_resumo_aplica_15_por_cento() -> None:
     itens = [
         {"valor_unitario": 100.0, "quantidade": 2},
@@ -420,10 +627,23 @@ def test_calcular_resumo_aplica_15_por_cento() -> None:
     assert resumo["percentual_desconto"] == 0.15
     assert resumo["valor_desconto"] == 52.5
     assert resumo["total_final"] == 297.5
+
+
+def test_calcular_resumo_tres_pecas_aplica_5_por_cento() -> None:
+    itens = [{"valor_unitario": 99.9, "quantidade": 3}]
+    resumo = calcular_resumo(itens)
+    assert resumo["subtotal_bruto"] == 299.7
+    assert resumo["valor_desconto"] == 14.99
+    assert resumo["total_final"] == 284.71
 ```
 
-> Se o slide ficar pesado, mostre apenas a primeira função e um recorte do
-> teste. O importante é a banca enxergar a regra e a validação.
+O teste parametrizado cobre **todas** as faixas (0, 1, 2, 3, 4, 5 e 8 peças).
+Os outros dois verificam o cálculo completo com 5 peças (15%) e com 3 peças
+(5%), incluindo o arredondamento em centavos.
+
+> **Para o slide:** não cole os nove blocos. Use 6.1 + 6.4 e, se houver espaço,
+> um recorte de 6.6 (a parte `resumo = calcular_resumo(itens)` até a montagem
+> do dicionário `venda`). O restante fica como apoio para perguntas da banca.
 
 ---
 
