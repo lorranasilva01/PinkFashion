@@ -14,7 +14,6 @@ $arquivos = @(
     "requirements-dev.txt",
     "README.md",
     "APRESENTACAO.md",
-    "APRESENTACAO.pdf",
     "run.py",
     "run.sh",
     "run.command",

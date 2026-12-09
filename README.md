@@ -205,10 +205,11 @@ telas/
   relatorios.py           # relatórios e filtros
 
 tests/test_regras_negocio.py
+APRESENTACAO.md           # briefing da apresentação (para gerar o PDF)
 .streamlit/config.toml    # tema pink nativo do Streamlit
 .github/workflows/ci.yml  # testes automáticos em 3 sistemas
 requirements.txt          # dependências do app
-requirements-dev.txt      # testes + gerador do PDF
+requirements-dev.txt      # dependências de teste (pytest)
 estoque.csv / vendas.csv / trocas.csv
 empacotar.ps1             # gera o .zip de entrega sem a .venv
 ```
@@ -275,6 +276,12 @@ Assim qualquer pessoa abre o sistema por um link, sem instalar nada.
 
 ---
 
+## 🌸 Apresentação
+
+O arquivo **`APRESENTACAO.md`** é o briefing completo da apresentação: contexto,
+dados reais do projeto, roteiro slide a slide, trechos de código e instruções de
+design. Ele foi escrito para ser enviado ao **Gemini**, que gera o PDF final.
+
 ## 🎤 Roteiro de apresentação (sugestão)
 
 1. **Início** — indicadores, categorias e radar de estoque; abra **⚡ Regras de
@@ -302,6 +309,9 @@ Gera `Equipe12_Loja_PinkFashion.zip` **sem** a pasta `.venv` e sem `__pycache__`
 O zip já inclui os launchers `run.py`, `run.bat`, `run.ps1`, `run.sh` e
 `run.command`, então quem receber só precisa ter o Python instalado e abrir o
 arquivo correspondente ao seu sistema.
+
+> O PDF da apresentação não é gerado pelo projeto. Use o briefing
+> `APRESENTACAO.md` no Gemini e salve o PDF resultante na pasta da entrega.
 
 ---
 
