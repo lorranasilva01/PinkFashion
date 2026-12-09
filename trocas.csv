@@ -1,0 +1,2 @@
+﻿id_movimento,data_hora,id_venda,tipo,itens_devolvidos,itens_novos,diferenca_valor,observacao
+T0001,2026-12-02 18:18:47,V0001,Devolução,"[{""id_item"": ""E0093"", ""artigo"": ""Meia Listrada (par)"", ""cor"": ""Branco"", ""tamanho"": ""Único"", ""valor_unitario"": 29.9, ""quantidade"": 1}]",[],-29.9,Devolução de 1 un. de Meia Listrada (par) (Branco · Único).

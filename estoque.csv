@@ -1,0 +1,96 @@
+﻿id,artigo,categoria,tamanho,cor,valor_unitario,quantidade,atualizado_em
+E0001,Camiseta Oversized Básica,Roupas,P,Preto,79.9,10,2026-11-23 21:18:47
+E0002,Camiseta Oversized Básica,Roupas,M,Preto,79.9,14,2026-11-23 21:18:47
+E0003,Camiseta Oversized Básica,Roupas,G,Preto,79.9,12,2026-11-23 21:18:47
+E0004,Camiseta Oversized Básica,Roupas,GG,Preto,79.9,6,2026-11-23 21:18:47
+E0005,Camiseta Oversized Básica,Roupas,P,Branco,79.9,8,2026-11-23 21:18:47
+E0006,Camiseta Oversized Básica,Roupas,M,Branco,79.9,9,2026-11-23 21:18:47
+E0007,Camiseta Oversized Básica,Roupas,G,Branco,79.9,7,2026-11-23 21:18:47
+E0008,Camiseta Oversized Básica,Roupas,GG,Branco,79.9,0,2026-11-23 21:18:47
+E0009,Camiseta Oversized Pink,Roupas,P,Rosa,89.9,4,2026-11-23 21:18:47
+E0010,Camiseta Oversized Pink,Roupas,M,Rosa,89.9,6,2026-11-23 21:18:47
+E0011,Camiseta Oversized Pink,Roupas,G,Rosa,89.9,5,2026-11-23 21:18:47
+E0012,Camiseta Oversized Pink,Roupas,GG,Rosa,89.9,2,2026-11-23 21:18:47
+E0013,Cropped Moletom,Roupas,P,Lilás,129.9,5,2026-11-23 21:18:47
+E0014,Cropped Moletom,Roupas,M,Lilás,129.9,0,2026-11-23 21:18:47
+E0015,Cropped Moletom,Roupas,G,Lilás,129.9,4,2026-11-23 21:18:47
+E0016,Cropped Moletom,Roupas,GG,Lilás,129.9,0,2026-11-23 21:18:47
+E0017,Calça Cargo Wide,Roupas,P,Verde Militar,189.9,6,2026-11-23 21:18:47
+E0018,Calça Cargo Wide,Roupas,M,Verde Militar,189.9,8,2026-11-23 21:18:47
+E0019,Calça Cargo Wide,Roupas,G,Verde Militar,189.9,6,2026-11-23 21:18:47
+E0020,Calça Cargo Wide,Roupas,GG,Verde Militar,189.9,3,2026-11-23 21:18:47
+E0021,Calça Cargo Wide,Roupas,P,Preto,189.9,4,2026-11-23 21:18:47
+E0022,Calça Cargo Wide,Roupas,M,Preto,189.9,7,2026-11-23 21:18:47
+E0023,Calça Cargo Wide,Roupas,G,Preto,189.9,5,2026-11-23 21:18:47
+E0024,Calça Cargo Wide,Roupas,GG,Preto,189.9,2,2026-11-23 21:18:47
+E0025,Vestido Slip,Roupas,P,Off White,149.9,3,2026-11-23 21:18:47
+E0026,Vestido Slip,Roupas,M,Off White,149.9,5,2026-11-23 21:18:47
+E0027,Vestido Slip,Roupas,G,Off White,149.9,2,2026-11-23 21:18:47
+E0028,Vestido Slip,Roupas,GG,Off White,149.9,0,2026-11-23 21:18:47
+E0029,Jaqueta Corta-Vento,Roupas,P,Rosa,219.9,3,2026-11-23 21:18:47
+E0030,Jaqueta Corta-Vento,Roupas,M,Rosa,219.9,4,2026-11-23 21:18:47
+E0031,Jaqueta Corta-Vento,Roupas,G,Rosa,219.9,3,2026-11-23 21:18:47
+E0032,Jaqueta Corta-Vento,Roupas,GG,Rosa,219.9,2,2026-11-23 21:18:47
+E0033,Blusa Canelada,Roupas,P,Bege,69.9,9,2026-11-23 21:18:47
+E0034,Blusa Canelada,Roupas,M,Bege,69.9,11,2026-11-23 21:18:47
+E0035,Blusa Canelada,Roupas,G,Bege,69.9,8,2026-11-23 21:18:47
+E0036,Blusa Canelada,Roupas,GG,Bege,69.9,4,2026-11-23 21:18:47
+E0037,Moletom Oversized,Roupas,P,Cinza,179.9,4,2026-11-23 21:18:47
+E0038,Moletom Oversized,Roupas,M,Cinza,179.9,6,2026-11-23 21:18:47
+E0039,Moletom Oversized,Roupas,G,Cinza,179.9,5,2026-11-23 21:18:47
+E0040,Moletom Oversized,Roupas,GG,Cinza,179.9,3,2026-11-23 21:18:47
+E0041,Bermuda Alfaiataria,Roupas,P,Preto,119.9,5,2026-11-23 21:18:47
+E0042,Bermuda Alfaiataria,Roupas,M,Preto,119.9,6,2026-11-23 21:18:47
+E0043,Bermuda Alfaiataria,Roupas,G,Preto,119.9,4,2026-11-23 21:18:47
+E0044,Bermuda Alfaiataria,Roupas,GG,Preto,119.9,2,2026-11-23 21:18:47
+E0045,Regata Básica,Roupas,P,Branco,49.9,12,2026-11-23 21:18:47
+E0046,Regata Básica,Roupas,M,Branco,49.9,10,2026-11-23 21:18:47
+E0047,Regata Básica,Roupas,G,Branco,49.9,8,2026-11-23 21:18:47
+E0048,Regata Básica,Roupas,GG,Branco,49.9,5,2026-11-23 21:18:47
+E0049,Tênis Chunky Platform,Calçados,34,Branco,299.9,3,2026-11-23 21:18:47
+E0050,Tênis Chunky Platform,Calçados,35,Branco,299.9,4,2026-11-23 21:18:47
+E0051,Tênis Chunky Platform,Calçados,36,Branco,299.9,6,2026-11-23 21:18:47
+E0052,Tênis Chunky Platform,Calçados,37,Branco,299.9,5,2026-11-23 21:18:47
+E0053,Tênis Chunky Platform,Calçados,38,Branco,299.9,4,2026-11-23 21:18:47
+E0054,Tênis Chunky Platform,Calçados,39,Branco,299.9,2,2026-11-23 21:18:47
+E0055,Tênis Chunky Platform,Calçados,40,Branco,299.9,0,2026-11-23 21:18:47
+E0056,Tênis Runner,Calçados,35,Rosa,259.9,2,2026-11-23 21:18:47
+E0057,Tênis Runner,Calçados,36,Rosa,259.9,3,2026-11-23 21:18:47
+E0058,Tênis Runner,Calçados,37,Rosa,259.9,4,2026-11-23 21:18:47
+E0059,Tênis Runner,Calçados,38,Rosa,259.9,3,2026-11-23 21:18:47
+E0060,Tênis Runner,Calçados,39,Rosa,259.9,2,2026-11-23 21:18:47
+E0061,Tênis Runner,Calçados,40,Rosa,259.9,1,2026-11-23 21:18:47
+E0062,Mule Tratorada,Calçados,34,Preto,229.9,2,2026-11-23 21:18:47
+E0063,Mule Tratorada,Calçados,35,Preto,229.9,3,2026-11-23 21:18:47
+E0064,Mule Tratorada,Calçados,36,Preto,229.9,4,2026-11-23 21:18:47
+E0065,Mule Tratorada,Calçados,37,Preto,229.9,3,2026-11-23 21:18:47
+E0066,Mule Tratorada,Calçados,38,Preto,229.9,2,2026-11-23 21:18:47
+E0067,Mule Tratorada,Calçados,39,Preto,229.9,1,2026-11-23 21:18:47
+E0068,Mule Tratorada,Calçados,40,Preto,229.9,0,2026-11-23 21:18:47
+E0069,Coturno Bota,Calçados,35,Preto,349.9,1,2026-11-23 21:18:47
+E0070,Coturno Bota,Calçados,36,Preto,349.9,2,2026-11-23 21:18:47
+E0071,Coturno Bota,Calçados,37,Preto,349.9,3,2026-11-23 21:18:47
+E0072,Coturno Bota,Calçados,38,Preto,349.9,2,2026-11-23 21:18:47
+E0073,Coturno Bota,Calçados,39,Preto,349.9,1,2026-11-23 21:18:47
+E0074,Coturno Bota,Calçados,40,Preto,349.9,0,2026-11-23 21:18:47
+E0075,Sandália Plataforma,Calçados,34,Bege,179.9,2,2026-11-23 21:18:47
+E0076,Sandália Plataforma,Calçados,35,Bege,179.9,3,2026-11-23 21:18:47
+E0077,Sandália Plataforma,Calçados,36,Bege,179.9,2,2026-11-23 21:18:47
+E0078,Sandália Plataforma,Calçados,37,Bege,179.9,4,2026-11-23 21:18:47
+E0079,Sandália Plataforma,Calçados,38,Bege,179.9,3,2026-11-23 21:18:47
+E0080,Sandália Plataforma,Calçados,39,Bege,179.9,0,2026-11-23 21:18:47
+E0081,Chinelo Slide,Calçados,34,Rosa,59.9,6,2026-11-23 21:18:47
+E0082,Chinelo Slide,Calçados,35,Rosa,59.9,8,2026-11-23 21:18:47
+E0083,Chinelo Slide,Calçados,36,Rosa,59.9,9,2026-11-23 21:18:47
+E0084,Chinelo Slide,Calçados,37,Rosa,59.9,7,2026-11-23 21:18:47
+E0085,Chinelo Slide,Calçados,38,Rosa,59.9,5,2026-11-23 21:18:47
+E0086,Chinelo Slide,Calçados,39,Rosa,59.9,4,2026-11-23 21:18:47
+E0087,Chinelo Slide,Calçados,40,Rosa,59.9,3,2026-11-23 21:18:47
+E0088,Chinelo Slide,Calçados,41,Rosa,59.9,2,2026-11-23 21:18:47
+E0089,Chinelo Slide,Calçados,42,Rosa,59.9,1,2026-11-23 21:18:47
+E0090,Boné Aba Reta,Acessórios,Único,Rosa,69.9,10,2026-11-23 21:18:47
+E0091,Bolsa Shoulder,Acessórios,Único,Preto,159.9,4,2026-11-23 21:18:47
+E0092,Cinto Couro Sintético,Acessórios,Único,Bege,89.9,6,2026-11-23 21:18:47
+E0093,Meia Listrada (par),Acessórios,Único,Branco,29.9,15,2026-11-23 21:18:47
+E0094,Óculos Retro,Acessórios,Único,Preto,99.9,0,2026-11-23 21:18:47
+E0095,Teste,Roupas,P,Rosa,79.9,1,2026-12-03 21:32:02
