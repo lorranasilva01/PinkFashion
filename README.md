@@ -2,8 +2,6 @@
 
 Sistema de loja de roupas e calçados (vendas, grade e trocas) feito em **Python + Streamlit**, com dados salvos em arquivos `.csv`.
 
-## Como rodar (recomendado)
-
 **Requisito:** Python 3.11+ instalado (no Windows, marque “Add Python to PATH”).
 
 - **Windows (mais fácil):** dê duplo clique em `run.bat` **ou** execute:
