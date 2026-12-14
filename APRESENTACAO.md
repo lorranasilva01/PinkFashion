@@ -7,15 +7,6 @@ Python + Streamlit + Pandas + Plotly + CSV
 
 ---
 
-## Como gerar o PDF
-
-- **Opção A (rápida):** cole este arquivo no Gemini/ChatGPT e peça:  
-  *"Crie uma apresentação em PDF 16:9 (10 a 12 slides) com base neste roteiro. Visual clean na cor rosa (#E75480), pouco texto por slide, títulos fortes e notas do apresentador."*
-- **Opção B:** abra no VS Code/Obsidian e exporte para PDF.
-- **Opção C:** copie cada bloco "Slide" para Canva/Google Slides.
-
----
-
 ## Estrutura atual do projeto (importante mencionar)
 
 - `app.py` — aplicação completa em **um único arquivo** (regras de negócio + interface + telas).
@@ -35,7 +26,7 @@ python run.py
 
 ---
 
-## Slide 1 — Capa
+#1 — Capa
 **Título:** Pink Fashion  
 **Subtítulo:** Sistema de Loja de Roupas e Calçados  
 **Equipe:** Equipe 12  
@@ -45,17 +36,17 @@ python run.py
 
 ---
 
-## Slide 2 — Problema
+# 2 — Problema
 - Loja de moda precisa controlar o mesmo produto em **várias cores e tamanhos** (grade).
 - Desconto por quantidade precisa ser aplicado de forma correta e automática.
 - Trocas/devoluções precisam atualizar o estoque e o valor corretamente.
 - Planilha manual gera erros e retrabalho.
 
-**Fala:** "O desafio não é só cadastrar produto, é garantir que as regras da loja funcionem sem erro."
+ "O desafio não é só cadastrar produto, é garantir que as regras da loja funcionem sem erro."
 
 ---
 
-## Slide 3 — Solução (visão geral)
+# — Solução (visão geral)
 O sistema tem 5 módulos:
 - **Início:** painel com indicadores, alertas e últimas vendas.
 - **Inventário:** cadastro em grade, soma automática, filtros e ajustes.
@@ -63,7 +54,7 @@ O sistema tem 5 módulos:
 - **Trocas e Devoluções:** devolução/troca com validação e diferença de valor.
 - **Relatórios:** estoque, esgotados, vendas, trocas e download em CSV.
 
-**Fala:** mostrar o menu lateral e explicar que tudo está integrado.
+mostrar o menu lateral e explicar que tudo está integrado.
 
 ---
 
@@ -80,7 +71,7 @@ O sistema tem 5 módulos:
 
 ---
 
-## Slide 5 — Regra de desconto (principal)
+ 5 — Regra de desconto (principal)
 Desconto calculado pelo **total de peças da comanda** (subtotal bruto):
 - **1 a 2 peças:** sem desconto
 - **3 a 4 peças:** 5%
@@ -127,11 +118,11 @@ def calcular_resumo(itens: list[dict]) -> dict:
     }
 ```
 
-**Fala:** "A regra fica centralizada em funções, então a interface só exibe o resultado. Isso facilita manutenção e evita erro."
+* "A regra fica centralizada em funções, então a interface só exibe o resultado. Isso facilita manutenção e evita erro."
 
 ---
 
-## Slide 7 — Finalização da venda (validação + baixa de estoque)
+# 7 — Finalização da venda (validação + baixa de estoque)
 Ao finalizar a venda o sistema:
 1. Valida o carrinho (estoque suficiente).
 2. Dá baixa no estoque item por item.
@@ -144,14 +135,14 @@ Se faltar estoque, a venda é bloqueada com mensagem de erro (não grava nada pe
 
 ---
 
-## Slide 8 — Trocas e devoluções
+# 8 — Trocas e devoluções
 - Feitas a partir de uma **venda anterior**.
 - O sistema controla quanto já foi devolvido (não deixa devolver além do vendido).
 - **Devolução:** item volta ao estoque.
 - **Troca:** item antigo volta ao estoque e o novo sai do estoque (com validação).
 - Calcula **diferença de valor** (cliente paga ou recebe/gera crédito).
 
-**Fala:** mostrar um exemplo de troca e o impacto no estoque.
+* mostrar um exemplo de troca e o impacto no estoque.
 
 ---
 
@@ -165,11 +156,11 @@ Se faltar estoque, a venda é bloqueada com mensagem de erro (não grava nada pe
   - `vendas.csv`
   - `trocas.csv`
 
-**Fala:** "Os dados ficam salvos em CSV, então ao reabrir o sistema as informações continuam lá."
+* "Os dados ficam salvos em CSV, então ao reabrir o sistema as informações continuam lá."
 
 ---
 
-## Slide 10 — Execução e conclusão
+#10 — Execução e conclusão
 **Como rodar (simples):**
 - Windows: duplo clique em `run.bat` **ou** `python run.py`
 - Qualquer sistema com Python: `python run.py`
@@ -185,13 +176,15 @@ O `run.py` usa o Python atual se as dependências já estiverem instaladas; se f
 
 ---
 
-## Roteiro rápido de demo (2-3 minutos)
+
+*
 1. **Início:** mostrar indicadores e "Regras de desconto".
 2. **Inventário:** cadastrar um item repetido e mostrar a soma na grade.
 3. **Vendas:** montar comanda com 2, 3 e 5 peças (0%, 5%, 15%) e finalizar.
 4. **Trocas:** registrar uma devolução/troca e mostrar o estoque atualizado.
 5. **Relatórios:** filtrar e baixar CSV.
 6. **Persistência:** recarregar a página (F5) e mostrar que os dados continuam.
+
 
 ---
 
